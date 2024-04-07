@@ -197,15 +197,22 @@ function WatchedMovie({ movie }) {
 }
 
 const API_KEY = "2b6168b5";
+const searchQuery = "interstellar";
 
 export default function App() {
-  const [movies, setMovies] = useState(tempMovieData);
-  const [watched, setWatched] = useState(tempWatchedData);
+  const [movies, setMovies] = useState([]);
+  const [watched, setWatched] = useState([]);
 
   useEffect(function () {
-    fetch(`http://www.omdbapi.com/?apikey=${API_KEY}&s=interstellar`)
-      .then((response) => response.json())
-      .then((data) => setMovies(data.Search));
+    async function fetchMovies() {
+      const response = await fetch(
+        `http://www.omdbapi.com/?apikey=${API_KEY}&s=${searchQuery}`
+      );
+      const data = await response.json();
+      setMovies(data.Search);
+      console.log(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
+    }
+    fetchMovies();
   }, []);
 
   return (
