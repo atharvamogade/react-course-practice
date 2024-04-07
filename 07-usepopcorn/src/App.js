@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // API KEY 2b6168b5
 const tempMovieData = [
   {
@@ -202,9 +202,11 @@ export default function App() {
   const [movies, setMovies] = useState(tempMovieData);
   const [watched, setWatched] = useState(tempWatchedData);
 
-  fetch(`http://www.omdbapi.com/?apikey=${API_KEY}&s=interstellar`)
-    .then((response) => response.json())
-    .then((data) => setMovies(data.Search));
+  useEffect(function () {
+    fetch(`http://www.omdbapi.com/?apikey=${API_KEY}&s=interstellar`)
+      .then((response) => response.json())
+      .then((data) => setMovies(data.Search));
+  }, []);
 
   return (
     <>
