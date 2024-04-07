@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+// API KEY 2b6168b5
 const tempMovieData = [
   {
     imdbID: "tt1375666",
@@ -196,9 +196,15 @@ function WatchedMovie({ movie }) {
   );
 }
 
+const API_KEY = "2b6168b5";
+
 export default function App() {
   const [movies, setMovies] = useState(tempMovieData);
   const [watched, setWatched] = useState(tempWatchedData);
+
+  fetch(`http://www.omdbapi.com/?apikey=${API_KEY}&s=interstellar`)
+    .then((response) => response.json())
+    .then((data) => setMovies(data.Search));
 
   return (
     <>
