@@ -196,21 +196,27 @@ function WatchedMovie({ movie }) {
   );
 }
 
+function Loader() {
+  return <p className="loader">Loading...</p>;
+}
+
 const API_KEY = "2b6168b5";
 const searchQuery = "interstellar";
 
 export default function App() {
   const [movies, setMovies] = useState([]);
   const [watched, setWatched] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(function () {
     async function fetchMovies() {
+      setIsLoading(true);
       const response = await fetch(
         `http://www.omdbapi.com/?apikey=${API_KEY}&s=${searchQuery}`
       );
       const data = await response.json();
-      setMovies(data.Search);
-      console.log(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
+      setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
+      setIsLoading(false);
     }
     fetchMovies();
   }, []);
@@ -221,9 +227,7 @@ export default function App() {
         <TotalResults movies={movies} />
       </Nav>
       <Main>
-        <Box>
-          <MoviesList movies={movies} />
-        </Box>
+        <Box>{isLoading ? <Loader /> : <MoviesList movies={movies} />}</Box>
         <Box>
           <WatchedMoviesSummary watched={watched} />
           <WatchedMoviesList watched={watched} />
