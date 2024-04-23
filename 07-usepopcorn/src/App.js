@@ -54,7 +54,6 @@ function Nav({ children }) {
   return (
     <nav className="nav-bar">
       <Logo />
-      <Search />
       {children}
     </nav>
   );
@@ -207,7 +206,6 @@ function ErrorMessage({ message }) {
 }
 
 const API_KEY = "2b6168b5";
-const searchQuery = "qkjwhdgv";
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -216,35 +214,46 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(function () {
-    async function fetchMovies() {
-      try {
-        setIsLoading(true);
-        const response = await fetch(
-          `http://www.omdbapi.com/?apikey=${API_KEY}&s=${searchQuery}`
-        );
+  useEffect(
+    function () {
+      async function fetchMovies() {
+        try {
+          setIsLoading(true);
+          const response = await fetch(
+            `http://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`
+          );
 
-        if (!response.ok)
-          throw new Error("Something went wrong when fetching movies!");
+          if (!response.ok)
+            throw new Error("Something went wrong when fetching movies!");
 
-        const data = await response.json();
+          const data = await response.json();
 
-        if (data.Response === "False") throw new Error("Movie not found!");
+          if (data.Response === "False") throw new Error("Movie not found!");
 
-        setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
-      } catch (err) {
-        console.error(err);
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
+          setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
+        } catch (err) {
+          console.error(err);
+          setError(err.message);
+        } finally {
+          setIsLoading(false);
+        }
       }
-    }
-    fetchMovies();
-  }, []);
+
+      if (query.length < 3) {
+        setMovies([]);
+        setError("");
+        return;
+      }
+
+      fetchMovies();
+    },
+    [query]
+  );
 
   return (
     <>
       <Nav>
+        <Search query={query} setQuery={setQuery} />
         <TotalResults movies={movies} />
       </Nav>
       <Main>
