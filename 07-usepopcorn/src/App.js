@@ -370,11 +370,14 @@ export default function App() {
 
   useEffect(
     function () {
+      const controller = new AbortController(); // It is a Browser API like fetch()
+
       async function fetchMovies() {
         try {
           setIsLoading(true);
           const response = await fetch(
-            `http://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`
+            `http://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`,
+            { signal: controller.signal }
           );
 
           if (!response.ok)
@@ -385,9 +388,14 @@ export default function App() {
           if (data.Response === "False") throw new Error("Movie not found!");
 
           setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
+          setError("");
         } catch (err) {
           console.error(err);
-          setError(err.message);
+          console.error(err.name);
+
+          if (err.name !== "AbortError") {
+            setError(err.message);
+          }
         } finally {
           setIsLoading(false);
         }
@@ -400,6 +408,10 @@ export default function App() {
       }
 
       fetchMovies();
+
+      return function () {
+        controller.abort();
+      };
     },
     [query]
   );
