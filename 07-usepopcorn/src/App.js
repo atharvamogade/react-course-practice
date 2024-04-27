@@ -173,6 +173,14 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
     [selectedId]
   );
 
+  useEffect(
+    function () {
+      if (!title) return;
+      document.title = `Movie: ${title}`;
+    },
+    [title]
+  );
+
   function handleAddWatched() {
     const newWatchedMovie = {
       imdbID: selectedId,
