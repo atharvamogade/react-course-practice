@@ -163,8 +163,6 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
         );
         const movieDetailsData = await response.json();
 
-        console.log(movieDetailsData);
-
         setMovieDetails(movieDetailsData);
         setIsLoading(false);
       }
@@ -183,6 +181,23 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
       };
     },
     [title]
+  );
+
+  useEffect(
+    function () {
+      function callback(event) {
+        if (event.code === "Escape") {
+          onDeselectMovie();
+          console.log("CLOSING");
+        }
+      }
+      document.addEventListener("keydown", callback);
+
+      return function () {
+        document.removeEventListener("keydown", callback);
+      };
+    },
+    [onDeselectMovie]
   );
 
   function handleAddWatched() {
