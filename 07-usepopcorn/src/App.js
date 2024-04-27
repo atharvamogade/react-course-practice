@@ -188,7 +188,6 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
       function callback(event) {
         if (event.code === "Escape") {
           onDeselectMovie();
-          console.log("CLOSING");
         }
       }
       document.addEventListener("keydown", callback);
@@ -360,7 +359,7 @@ function ErrorMessage({ message }) {
 const API_KEY = "2b6168b5";
 
 export default function App() {
-  const [query, setQuery] = useState("inception");
+  const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [watched, setWatched] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -405,10 +404,8 @@ export default function App() {
           setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
           setError("");
         } catch (err) {
-          console.error(err);
-          console.error(err.name);
-
           if (err.name !== "AbortError") {
+            console.error(err.message);
             setError(err.message);
           }
         } finally {
@@ -422,6 +419,7 @@ export default function App() {
         return;
       }
 
+      handleDeselectMovie();
       fetchMovies();
 
       return function () {
