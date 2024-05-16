@@ -70,21 +70,29 @@ function Logo() {
 }
 
 function Search({ query, setQuery }) {
-  //Focus the input field on every render
-
-  // ❌ HOW NOT TO SELECT DOM ELEMENT
-  // useEffect(function () {
-  //   const inputEl = document.querySelector(".search");
-  //   inputEl?.focus();
-  // }, []);
-
-  // ✔️ HOW TO SELECT DOM ELEMENT
+  //Focus the input field whenever press enter
   const inputEl = useRef(null);
 
-  useEffect(function () {
-    console.log(inputEl.current);
-    inputEl.current.focus();
-  }, []);
+  useEffect(
+    function () {
+      console.log(inputEl.current);
+      inputEl.current.focus();
+
+      function callback(e) {
+        if (document.activeElement === inputEl.current) return;
+
+        if (e.code === "Enter") {
+          inputEl.current.focus();
+          setQuery("");
+        }
+      }
+
+      document.addEventListener("keydown", callback);
+
+      return () => document.removeEventListener("keydown", callback);
+    },
+    [setQuery]
+  );
 
   return (
     <input
