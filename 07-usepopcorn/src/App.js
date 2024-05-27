@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import StarRating from "./StarRating";
 import { useMovies } from "./useMovies";
 import { useLocalStorage } from "./useLocalStoratge";
+import { useKey } from "./useKey";
 // API KEY 2b6168b5
 // const tempMovieData = [
 //   {
@@ -75,26 +76,11 @@ function Search({ query, setQuery }) {
   //Focus the input field whenever press enter
   const inputEl = useRef(null);
 
-  useEffect(
-    function () {
-      console.log(inputEl.current);
-      inputEl.current.focus();
-
-      function callback(e) {
-        if (document.activeElement === inputEl.current) return;
-
-        if (e.code === "Enter") {
-          inputEl.current.focus();
-          setQuery("");
-        }
-      }
-
-      document.addEventListener("keydown", callback);
-
-      return () => document.removeEventListener("keydown", callback);
-    },
-    [setQuery]
-  );
+  useKey("Enter", () => {
+    if (document.activeElement === inputEl.current) return;
+    inputEl.current.focus();
+    setQuery("");
+  });
 
   return (
     <input
@@ -219,21 +205,7 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
     [title]
   );
 
-  useEffect(
-    function () {
-      function callback(event) {
-        if (event.code === "Escape") {
-          onDeselectMovie();
-        }
-      }
-      document.addEventListener("keydown", callback);
-
-      return function () {
-        document.removeEventListener("keydown", callback);
-      };
-    },
-    [onDeselectMovie]
-  );
+  useKey("Escape", onDeselectMovie);
 
   function handleAddWatched() {
     const newWatchedMovie = {
