@@ -161,6 +161,15 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
   const [isLoading, setIsLoading] = useState(false);
   const [userRating, setUserRating] = useState(0);
 
+  const countRef = useRef(0);
+
+  useEffect(
+    function () {
+      if (userRating) countRef.current += 1;
+    },
+    [userRating]
+  );
+
   const isWatched = watched.map((movie) => movie.imdbID).includes(selectedId);
   const watchedUserRating = watched.find(
     (movie) => movie.imdbID === selectedId
@@ -233,6 +242,7 @@ function MovieDetails({ selectedId, onDeselectMovie, onAddWatched, watched }) {
       imdbRating: Number(imdbRating) || 0,
       runtime: Number(runtime.split(" ").at(0)) || 0,
       userRating,
+      countingRatingDecisions: countRef.current,
     };
     onAddWatched(newWatchedMovie);
     onDeselectMovie();
