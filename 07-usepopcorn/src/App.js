@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import StarRating from "./StarRating";
 import { useMovies } from "./useMovies";
+import { useLocalStorage } from "./useLocalStoratge";
 // API KEY 2b6168b5
 // const tempMovieData = [
 //   {
@@ -399,11 +400,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(null);
   const { movies, isLoading, error } = useMovies(query);
 
-  // const [watched, setWatched] = useState([]);
-  const [watched, setWatched] = useState(() => {
-    const storedValue = localStorage.getItem("watched");
-    return JSON.parse(storedValue);
-  });
+  const [watched, setWatched] = useLocalStorage([], "watched");
 
   function handleSelectMovie(id) {
     setSelectedId((selectedId) => (id === selectedId ? null : id));
@@ -423,60 +420,6 @@ export default function App() {
   function handleDeleteWatched(id) {
     setWatched((watched) => watched.filter((movie) => movie.imdbID !== id));
   }
-
-  useEffect(
-    function () {
-      localStorage.setItem("watched", JSON.stringify(watched));
-    },
-    [watched]
-  );
-
-  // useEffect(
-  //   function () {
-  //     const controller = new AbortController(); // It is a Browser API like fetch()
-
-  //     async function fetchMovies() {
-  //       try {
-  //         setIsLoading(true);
-  //         const response = await fetch(
-  //           `http://www.omdbapi.com/?apikey=${API_KEY}&s=${query}`,
-  //           { signal: controller.signal }
-  //         );
-
-  //         if (!response.ok)
-  //           throw new Error("Something went wrong when fetching movies!");
-
-  //         const data = await response.json();
-
-  //         if (data.Response === "False") throw new Error("Movie not found!");
-
-  //         setMovies(data.Search); // It prints 2 responses because React strict mode. It does not print twice in PROD
-  //         setError("");
-  //       } catch (err) {
-  //         if (err.name !== "AbortError") {
-  //           console.error(err.message);
-  //           setError(err.message);
-  //         }
-  //       } finally {
-  //         setIsLoading(false);
-  //       }
-  //     }
-
-  //     if (query.length < 3) {
-  //       setMovies([]);
-  //       setError("");
-  //       return;
-  //     }
-
-  //     handleDeselectMovie();
-  //     fetchMovies();
-
-  //     return function () {
-  //       controller.abort();
-  //     };
-  //   },
-  //   [query]
-  // );
 
   return (
     <>
