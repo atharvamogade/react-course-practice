@@ -69,7 +69,12 @@ function reducer(state, action) {
           state.points > state.highscore ? state.points : state.highscore,
       };
     case "restart":
-      return { ...initialState, questions: state.questions, status: "ready" };
+      return {
+        ...initialState,
+        questions: state.questions,
+        status: "ready",
+        secondsRemaining: state.questions.length * SECS_PER_QUESTION,
+      };
     case "changeTimer":
       return {
         ...state,
