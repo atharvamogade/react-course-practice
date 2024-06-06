@@ -1,11 +1,11 @@
-function FinishScreen({ points, totalPossiblePoints, highscore }) {
+function FinishScreen({ points, totalPossiblePoints, highscore, dispatch }) {
   const totalScorePercent = (points / totalPossiblePoints) * 100;
   let emoji;
-  if (points === 100) emoji = "🥇";
-  if (points >= 80 && points < 100) emoji = "🥳";
-  if (points >= 50 && points < 80) emoji = "🙂";
-  if (points >= 0 && points < 50) emoji = "🤨";
-  if (points === 0) emoji = "😨";
+  if (totalScorePercent === 100) emoji = "🥇";
+  if (totalScorePercent >= 80 && totalScorePercent < 100) emoji = "🥳";
+  if (totalScorePercent >= 50 && totalScorePercent < 80) emoji = "🙂";
+  if (totalScorePercent >= 0 && totalScorePercent < 50) emoji = "🤨";
+  if (totalScorePercent === 0) emoji = "😨";
   return (
     <>
       <p className="result">
@@ -13,6 +13,12 @@ function FinishScreen({ points, totalPossiblePoints, highscore }) {
         {totalPossiblePoints} ({Math.ceil(totalScorePercent)}%)
       </p>
       <p className="highscore">(Highscore: {highscore} points)</p>
+      <button
+        className="btn btn-ui"
+        onClick={() => dispatch({ type: "restart" })}
+      >
+        Restart Quiz
+      </button>
     </>
   );
 }
