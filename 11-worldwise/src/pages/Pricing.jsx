@@ -1,5 +1,12 @@
+import PageNav from "../components/PageNav";
+
 function Pricing() {
-  return <div>Pricing</div>;
+  return (
+    <div>
+      <PageNav />
+      <p>Pricing</p>
+    </div>
+  );
 }
 
 export default Pricing;
